@@ -46,7 +46,15 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
 .exbadges{display:flex;gap:6px;align-items:center}
 .bcable{font-size:11px;padding:3px 7px;border-radius:20px;background:#071830;color:#5AABF0;font-weight:700}
 .bmachine{font-size:11px;padding:3px 7px;border-radius:20px;background:#251400;color:#E09A20;font-weight:700}
+.bfree{font-size:11px;padding:3px 7px;border-radius:20px;background:#1A1030;color:#A594F0;font-weight:700}
+.bbody{font-size:11px;padding:3px 7px;border-radius:20px;background:#06140F;color:#3DBE8B;font-weight:700}
+.bcardio{font-size:11px;padding:3px 7px;border-radius:20px;background:#2A0E0E;color:#FF7B7B;font-weight:700}
+.bfoot{font-size:11px;padding:3px 7px;border-radius:20px;background:#051512;color:#3FC7B4;font-weight:700}
+.bstretch{font-size:11px;padding:3px 7px;border-radius:20px;background:#141B26;color:#8FB8E8;font-weight:700}
 .exreps{font-size:12px;color:#666;font-weight:700}
+.pphasebtn{flex:1;padding:8px 4px;border-radius:9px;border:none;background:#2A2A2A;color:#777;font-weight:700;font-size:11.5px;line-height:1.35;cursor:pointer}
+.pphasebtn.sel{background:#E0A020;color:#0D0D0D}
+.progtgbtn{width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #E0A02066;background:#1A1305;color:#E0A020;font-weight:700;font-size:12.5px;cursor:pointer}
 .exprog{text-align:right;flex-shrink:0}
 .exprognum{font-size:16px;font-weight:700}
 .exarrow{font-size:15px;color:#444;margin-top:3px}
@@ -92,6 +100,7 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
     <div class="card" id="syncCard" style="border-color:#7A7977"></div>
     <div class="card" id="modeCard">
       <div style="font-size:11px;font-weight:700;color:#555;letter-spacing:.1em;margin-bottom:10px">TRAINING PLAN</div>
+      <button class="modebtn" id="modeProg" onclick="setMode('program')" style="width:100%;margin-bottom:8px">&#127919; 12-Week Fat Loss</button>
       <div class="modebtns">
         <button class="modebtn" id="modeBeg" onclick="setMode('beginner')">&#127793; Beginner</button>
         <button class="modebtn" id="modeAdv" onclick="setMode('advanced')">&#128293; Advanced PPL</button>
@@ -102,7 +111,25 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
           <button class="phasebtn" id="phase2" onclick="setPhase(2)">Week 5&ndash;8 &middot; 3 sets</button>
         </div>
       </div>
+      <div id="pPhaseBox" style="margin-top:12px;display:none">
+        <div class="modebtns">
+          <button class="pphasebtn" id="pphase1" onclick="setPPhase(1)">Wk 1&ndash;4<br>Foundation</button>
+          <button class="pphasebtn" id="pphase2" onclick="setPPhase(2)">Wk 5&ndash;8<br>Build</button>
+          <button class="pphasebtn" id="pphase3" onclick="setPPhase(3)">Wk 9&ndash;12<br>Ramadan</button>
+        </div>
+      </div>
       <div id="modeNote" style="font-size:12px;color:#777;margin-top:10px;line-height:1.55"></div>
+      <button class="progtgbtn" id="progTgBtn" onclick="applyProgTargets()" style="display:none"></button>
+    </div>
+    <div class="card" id="footCard" style="cursor:pointer;border-color:#15897A;display:none">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px">&#129462;</span>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;margin-bottom:2px">Foot care &middot; 10 min &middot; roz</div>
+          <div style="font-size:12px;color:#888">Plantar fasciitis routine &middot; har workout se pehle</div>
+        </div>
+        <span style="font-size:18px;color:#444">&#9656;</span>
+      </div>
     </div>
     <div class="card" id="diaryCard" style="cursor:pointer;border-color:#E0A020;background:linear-gradient(135deg,#1A1A1A,#1A1305)">
       <div style="display:flex;align-items:center;gap:16px">
@@ -260,6 +287,16 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
     <div class="hdrfocus">~10 min &middot; har stretch 20-30 sec, jhatke mat do</div>
   </div>
   <div class="exlist" id="coolList"></div>
+</div>
+
+<div id="scrFoot" style="display:none">
+  <div class="dhdr" style="background:#051512">
+    <button class="backbtn" onclick="routineBack()">&larr; Back</button>
+    <div class="hdrlbl" style="color:#15897A">ROZ SUBAH</div>
+    <div class="hdrname" style="color:#15897A">FOOT CARE</div>
+    <div class="hdrfocus">~10 min &middot; plantar fasciitis + ghutne ke liye</div>
+  </div>
+  <div class="exlist" id="footList"></div>
 </div>
 
 <div id="scrTargets" style="display:none">
@@ -452,6 +489,21 @@ var IMGS = {
   "Cable EZ-Bar Curl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
   "Cable Rope Pushdown": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg"
 };
+// Images for the 12-week fat loss program
+(function() {
+  var B = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/", map = {
+    "Box Squat (High Bench)":"Box_Squat", "Dumbbell Romanian Deadlift":"Stiff-Legged_Dumbbell_Deadlift",
+    "Pallof Press":"Pallof_Press", "Stationary Bike — Zone 2":"Bicycling_Stationary", "Bike Intervals":"Bicycling_Stationary",
+    "Stationary Bike — Easy":"Bicycling_Stationary", "Bike Challenge — 20 min":"Bicycling_Stationary", "Air Bike Sprint":"Bicycling_Stationary",
+    "Dead Bug":"Dead_Bug", "Side Plank (Knees)":"Side_Bridge", "Glute Bridge":"Butt_Lift_Bridge",
+    "Incline Push-Up (Smith Bar)":"Incline_Push-Up", "Dumbbell Bench Press":"Dumbbell_Bench_Press", "Rowing Machine":"Rowing_Stationary",
+    "Wall Calf Stretch":"Calf_Stretch_Hands_Against_Wall", "Frozen Bottle Roll":"Foot-SMR", "Cat-Cow Stretch":"Cat_Stretch",
+    "Kneeling Hip Flexor Stretch":"Kneeling_Hip_Flexor", "Child's Pose":"Childs_Pose", "Hamstring Stretch (Bench)":"Seated_Hamstring",
+    "Quad Stretch":"Quad_Stretch", "Towel Calf Stretch":"Seated_Calf_Stretch", "Battle Ropes":"Battling_Ropes",
+    "Med-Ball Slam":"Overhead_Slam", "Cable Woodchop":"Standing_Cable_Wood_Chop", "Incline Plank (Bench)":"Plank"
+  };
+  for (var k in map) IMGS[k] = B + map[k] + "/0.jpg";
+})();
 
 // YouTube form tutorials (video id). Variants share one video.
 var VIDEOS = {
@@ -516,7 +568,159 @@ function buildBeginnerDays() {
   days.push({id:"brest",num:0,lbl:"DAY 2 · 4 · 6 · 7",name:"REST",color:"#7A7977",bg:"#141413",focus:"Beech mein 1 din chhoro · 30-40 min walk",isRest:true,ex:[]});
   return days;
 }
-function activeDays() { return mode === "beginner" ? buildBeginnerDays() : DAYS; }
+function activeDays() { return mode === "program" ? buildProgramDays() : mode === "beginner" ? buildBeginnerDays() : DAYS; }
+
+// ===================== 12-WEEK FAT LOSS PROGRAM =====================
+// Built for: plantar fasciitis + knee pain, no impact, daily before work, football on Thursday, no pool.
+// Phase 1 = Week 1-4 Foundation, 2 = Week 5-8 Build, 3 = Week 9-12 Ramadan mode (Ramadan expected from 8 Feb 2027).
+// Each exercise: p = [phase1, phase2, phase3] as [sets, reps] (null = not in that phase). note may be a string or [p1,p2,p3].
+var PROG_START = new Date(2026, 11, 14);              // Monday 14 Dec 2026
+var RAMADAN_START = new Date(2027, 1, 8), RAMADAN_END = new Date(2027, 2, 9);
+var PROG_TARGETS = {cal:2400, pro:160, steps:7000, loss:0.8, water:3.5};
+var PPHASE_NAMES = ["", "Foundation", "Build", "Ramadan mode"];
+var pPhaseSel = 0;  // 0 = auto (follows the calendar)
+var NO_TIMER_TYPES = {"Cardio":1, "Foot care":1, "Stretch":1};
+var BADGES = {"Machine":["bmachine","⚙️ Machine"], "Cable":["bcable","🔗 Cable"], "Free weight":["bfree","🏋 Free weight"],
+  "Bodyweight":["bbody","🧍 Bodyweight"], "Cardio":["bcardio","❤️ Cardio"], "Foot care":["bfoot","🦶 Foot care"], "Stretch":["bstretch","🧘 Stretch"]};
+
+var PROGRAM = [
+  {id:"p1",dow:1,lbl:"MON",name:"LOWER",color:"#4A8A15",bg:"#0A1505",focus:"Ghutna-safe legs + bike",ex:[
+    {n:"Leg Press (Wide, High Feet)",t:"Machine",m:"Quads, Glutes, Hamstrings",p:[[3,"12-15"],[4,"8-10"],[2,"10-12"]],note:"Paon platform pe upar aur thore khule — is se ghutnon pe load kam hota hai. Sirf utna neeche jao jitna dard-free ho (0-3/10). Upar ghutne lock mat karo."},
+    {n:"Box Squat (High Bench)",t:"Bodyweight",m:"Quads, Glutes",p:[[3,"10"],[3,"10-12"],[2,"10"]],note:"Oonchi bench ke saamne khade ho, hips peeche le ja ke bench pe halka sa baitho, phir eediyon se push kar ke khade ho. Ghutne paon ki seedh mein. Asaan lage to ek dumbbell seene se laga ke pakdo (goblet)."},
+    {n:"Seated Leg Curl",t:"Machine",m:"Hamstrings",p:[[3,"12-15"],[3,"10-12"],[2,"12"]],note:"Pad ankle ke thora upar. Kamar seat se lagi rahe. Neeche 1 sec squeeze, upar dheere wapas."},
+    {n:"Dumbbell Romanian Deadlift",t:"Free weight",m:"Hamstrings, Glutes, Lower back",p:[null,[3,"10-12"],[2,"10"]],note:"Ghutne halke mude, kamar bilkul seedhi. Hips peeche dhakelo aur dumbbells thighs ke saath neeche lao jab tak hamstrings mein khinchav ho. Phir hips aage la ke khade ho."},
+    {n:"Machine Hip Thrust",t:"Machine",m:"Glutes",p:[[3,"12"],[3,"10-12"],[2,"12"]],note:"Machine na ho to bench pe kamar tika ke glute bridge karo. Eediyon se push, upar 2 sec glutes squeeze."},
+    {n:"Seated Calf Raise",t:"Machine",m:"Calves, foot support",p:[[3,"15"],[3,"15"],[2,"15"]],note:"Plantar fasciitis ke liye bohot zaroori: 2 sec upar, 3 sec bohot dheere neeche. Halka weight. Eedi ka dard 3/10 se zyada ho to rok do."},
+    {n:"Pallof Press",t:"Cable",m:"Core",p:[[3,"10/side"],[3,"12/side"],[2,"10/side"]],note:"Cable seene ki height pe, machine ke side mein khade ho. Handle seene se seedha aage push karo aur body ko ghoomne mat do. Aage 2 sec hold."},
+    {n:"Stationary Bike — Zone 2",t:"Cardio",m:"Heart, fat burn",p:[[1,"15 min"],[1,"20 min"],[1,"15 min"]],note:"Aasaan raftaar: itni saans ke chhote jumle bol sako. Seat itni oonchi ke neeche paon pe ghutna halka sa muda ho — neechi seat ghutna dukhati hai."}
+  ]},
+  {id:"p2",dow:2,lbl:"TUE",name:"CARDIO",color:"#D85A30",bg:"#1E0E07",focus:"Bike intervals game + core",ex:[
+    {n:"Bike Intervals",t:"Cardio",m:"Heart, fat burn",p:[[1,"25 min"],[1,"25 min"],[1,"20 min"]],note:[
+      "1 min tez / 2 min aaram × 8 rounds. Playlist game: chorus pe tez, verse pe aaram. Level/distance neeche likho.",
+      "30 sec tez / 60 sec aaram × 12 rounds (pehle 5 min warmup). Har hafte tez wale hisse ka level 1 barhao.",
+      "Ramadan: koi interval nahi — poore 20 min aasaan raftaar. Roza ho to iftar ke baad karo."]},
+    {n:"Dead Bug",t:"Bodyweight",m:"Core",p:[[3,"8/side"],[3,"10/side"],[2,"8/side"]],note:"Kamar zameen se chipki rahe. Ulta haath aur taang dheere seedhi karo, wapas lao, side badlo. Saans chhodte hue stretch karo."},
+    {n:"Side Plank (Knees)",t:"Bodyweight",m:"Obliques, core",p:[[3,"20 sec/side"],[3,"30 sec/side"],[2,"20 sec/side"]],note:"Kohni kandhe ke neeche, ghutne mude hue zameen pe. Hips upar — sir se ghutnon tak seedhi line."},
+    {n:"Glute Bridge",t:"Bodyweight",m:"Glutes, Hamstrings",p:[[3,"15"],[3,"20"],[2,"15"]],note:"Peeth ke bal, ghutne mude, paon zameen pe. Eediyon se push kar ke hips upar, 2 sec squeeze, dheere neeche."}
+  ]},
+  {id:"p3",dow:3,lbl:"WED",name:"UPPER",color:"#2E88D9",bg:"#07111E",focus:"Chest / Back / Shoulders / Arms + rower",ex:[
+    {n:"Machine Chest Press",t:"Machine",m:"Chest, Triceps, Shoulders",p:[[3,"12"],[4,"8-10"],[2,"10-12"]],note:"Handles chest ke beech ki level pe. 2 sec push, 2 sec wapas. Kandhe peeche aur neeche."},
+    {n:"Machine Lat Pulldown",t:"Machine",m:"Lats, Biceps",p:[[3,"12"],[4,"8-10"],[2,"10-12"]],note:"Thigh pad tight. Bar upper chest tak lao, peeche jhool ke mat kheencho. Kohniyan neeche aur peeche."},
+    {n:"Incline Push-Up (Smith Bar)",t:"Bodyweight",m:"Chest, Triceps, Core",p:[[3,"max"],[3,"max"],[2,"max"]],note:"Smith bar kamar ki height pe. Body takhte ki tarah seedhi, seena bar tak lao. 1-2 reps baaqi chhor do. Har 2 hafte bar ek notch neeche — yahi raasta hai zameen wale push-ups ka! Bar ka notch neeche likho."},
+    {n:"Seated Cable Row (Neutral)",t:"Cable",m:"Mid-back, Lats",p:[[3,"12"],[3,"10-12"],[2,"12"]],note:"Seedha baitho, seena bahar. Handle pet tak kheencho, 1 sec squeeze. Jhool ke weight mat kheencho."},
+    {n:"Dumbbell Bench Press",t:"Free weight",m:"Chest, Triceps",p:[null,[3,"10-12"],[2,"10"]],note:"Bench pe let ke paon zameen pe. Dumbbells chest ke side se upar push karo, upar halke paas lao. Kohniyan body se 45° pe."},
+    {n:"Seated Machine OHP",t:"Machine",m:"Shoulders, Triceps",p:[[3,"12"],[3,"10-12"],[2,"12"]],note:"Kamar seat se lagi rahe. Kohniyan thori aage. Upar poora seedha, dheere neeche."},
+    {n:"Cable Bicep Curl",t:"Cable",m:"Biceps",p:[[2,"15"],[3,"12"],[2,"12"]],note:"Kohniyan body ke saath fix, jhool nahi. Upar squeeze, dheere neeche."},
+    {n:"Cable Rope Pushdown",t:"Cable",m:"Triceps",p:[[2,"15"],[3,"12"],[2,"12"]],note:"Kohniyan side mein fix. Neeche rope ke dono sire bahar kholo."},
+    {n:"Rowing Machine",t:"Cardio",m:"Heart, back, legs",p:[[1,"10 min"],[1,"10 min"],[1,"8 min"]],note:"Pehle taangon se push, phir kamar thori peeche, phir baazu. Wapas ulta order. Eedi dukhe to paon ka poora panja platform pe rakho, warna bike pe kar lo."}
+  ]},
+  {id:"p4",dow:4,lbl:"THU",name:"FOOTBALL",color:"#15897A",bg:"#051512",focus:"Subah: foot care + mobility · Shaam: football ⚽",noWarmup:true,
+   tip:"<b style='color:#15897A'>&#9917; Football day:</b> Subah sirf yeh halka routine — taangein shaam ke liye fresh rakho. Achhe joote ya insoles pehno, khel se pehle 10 min warmup, aur ghar aa ke frozen bottle roll. Agli subah eedi ka dard 4/10 se zyada ho to agle hafte kam minutes khelo ya goalkeeper bano.",ex:[
+    {n:"Wall Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Deewar pe haath, ek paon peeche, eedi zameen pe. Pehle peeche wala ghutna seedha (30 sec), phir halka mod ke (30 sec)."},
+    {n:"Seated Plantar Fascia Stretch",t:"Foot care",m:"Plantar fascia",p:[[1,"10 × 10 sec"],[1,"10 × 10 sec"],[1,"10 × 10 sec"]],note:"Baith ke ek paon doosre ghutne pe rakho. Paon ki ungliyan haath se peeche apni taraf kheencho jab tak talwe mein khinchav ho. 10 sec hold."},
+    {n:"Frozen Bottle Roll",t:"Foot care",m:"Plantar fascia",p:[[1,"2 min/foot"],[1,"2 min/foot"],[1,"2 min/foot"]],note:"Paani ki bottle freezer mein rakho. Baith ke talwe ke neeche eedi se panje tak aage peeche ghumao. Halka pressure."},
+    {n:"Cat-Cow Stretch",t:"Stretch",m:"Spine, lower back",p:[[1,"10"],[1,"10"],[1,"10"]],note:"Haath ghutne zameen pe. Saans andar: pet neeche, sar upar. Saans bahar: kamar upar gol. Dheere dheere."},
+    {n:"Kneeling Hip Flexor Stretch",t:"Stretch",m:"Hip flexors",p:[[2,"30 sec/side"],[2,"30 sec/side"],[2,"30 sec/side"]],note:"Ek ghutna zameen pe (neeche towel), doosra paon aage. Hips halke aage dhakelo, kamar seedhi."},
+    {n:"Child's Pose",t:"Stretch",m:"Back, hips",p:[[1,"60 sec"],[1,"60 sec"],[1,"60 sec"]],note:"Ghutno ke bal baith ke eediyon pe, haath aage phaila ke seena zameen ki taraf. Lambi saans lo."}
+  ]},
+  {id:"p5",dow:5,lbl:"FRI",name:"RECOVERY",color:"#7060D0",bg:"#100D20",focus:"Aasaan bike + stretching",ex:[
+    {n:"Stationary Bike — Easy",t:"Cardio",m:"Recovery, fat burn",p:[[1,"30 min"],[1,"30 min"],[1,"20 min"]],note:"Bilkul aasaan — football ke baad taangon ko khulne do. Podcast ya show lagao. WHOOP recovery red ho to har din yahi workout karo."},
+    {n:"Hamstring Stretch (Bench)",t:"Stretch",m:"Hamstrings",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Bench pe baitho, ek taang seedhi aage, kamar seedhi rakh ke aage jhuko."},
+    {n:"Quad Stretch",t:"Stretch",m:"Quads",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Machine pakad ke khade ho, paon peeche se pakad ke hips ki taraf lao. Ghutne mein dard ho to rehne do."},
+    {n:"Towel Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Zameen pe taang seedhi, towel paon ke panje ke gird, dheere apni taraf kheencho."},
+    {n:"Child's Pose",t:"Stretch",m:"Back, hips",p:[[1,"60 sec"],[1,"60 sec"],[1,"60 sec"]],note:"Ghutno ke bal baith ke eediyon pe, haath aage, seena zameen ki taraf. Lambi saans."}
+  ]},
+  {id:"p6",dow:6,lbl:"SAT",name:"CIRCUIT",color:"#E0A020",bg:"#1A1305",focus:"Fun circuit · 40 sec kaam / 20 sec aaram",
+   tip:"<b style='color:#E0A020'>&#127926; Circuit kaise:</b> Har station 40 sec (Phase 2: 45 sec), 20 sec aaram, agla station. Saare 6 = 1 round. Har round ke baad ek set tick karo. Best playlist lagao aur pichle hafte se zyada reps maaro — reps neeche likho. Koi jump nahi.",ex:[
+    {n:"Battle Ropes",t:"Cardio",m:"Shoulders, core, heart",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"Paon zameen pe jame raho, ghutne halke mude. Dono haathon se lehrein banao. Koi jump nahi."},
+    {n:"Med-Ball Slam",t:"Free weight",m:"Full body, core",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"Halki ball sar ke upar uthao aur poori taaqat se zameen pe maaro. Ghutne halke mude, eediyan zameen pe."},
+    {n:"Cable Woodchop",t:"Cable",m:"Obliques, core",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"Cable upar se, dono haath handle pe. Ek kandhe se doosre ghutne ki taraf diagonal kheencho. Aadha time ek side, aadha doosri."},
+    {n:"Kettlebell Deadlift",t:"Free weight",m:"Glutes, Hamstrings, back",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"Kettlebell paon ke beech. Hips peeche, kamar seedhi, eediyon se push kar ke khade ho. Upar glutes squeeze."},
+    {n:"Air Bike Sprint",t:"Cardio",m:"Heart, full body",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"20 sec poori taaqat, baaki time aasaan paddle. Air bike na ho to normal bike pe resistance barha ke."},
+    {n:"Incline Plank (Bench)",t:"Bodyweight",m:"Core, shoulders",p:[[3,"40 sec"],[4,"45 sec"],[2,"30 sec"]],note:"Haath bench pe, body seedhi line mein, pet tight. Bohot mushkil ho to beech mein 5 sec aaram."}
+  ]},
+  {id:"p7",dow:0,lbl:"SUN",name:"CHALLENGE",color:"#C0398A",bg:"#1A0712",focus:"20 min bike — pichla record todo! 🏆",full:true,ex:[
+    {n:"Bike Challenge — 20 min",t:"Cardio",m:"Heart, fat burn",p:[[1,"20 min"],[1,"20 min"],[1,"15 min"]],note:[
+      "20 min mein jitna door ja sako. Distance (km) neeche box mein likho — har Sunday pichla record todna hai.",
+      "20 min mein jitna door ja sako. Distance (km) neeche box mein likho — har Sunday pichla record todna hai.",
+      "Ramadan: record ka challenge band — sirf 15 min aasaan ride, iftar ke baad."]},
+    {n:"Rowing Machine",t:"Cardio",m:"Heart, back, legs",p:[[1,"10 min"],[1,"10 min"],[1,"8 min"]],note:"Taangen → kamar → baazu. Aasaan se medium raftaar. Meters neeche likho."},
+    {n:"Dead Bug",t:"Bodyweight",m:"Core",p:[[2,"8/side"],[3,"10/side"],[2,"8/side"]],note:"Kamar zameen se chipki rahe. Ulta haath aur taang dheere seedhi karo, wapas, side badlo."}
+  ]}
+];
+
+function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function progWeek() {
+  var diff = Math.floor((dayStart(new Date()) - PROG_START) / 86400000);
+  return diff < 0 ? 0 : Math.floor(diff / 7) + 1;
+}
+function inRamadan() { var t = dayStart(new Date()); return t >= RAMADAN_START && t <= RAMADAN_END; }
+function autoPPhase() {
+  if (inRamadan()) return 3;
+  var w = progWeek();
+  return w <= 4 ? 1 : 2;
+}
+function curPPhase() { return pPhaseSel || autoPPhase(); }
+
+function buildProgramDays() {
+  var ph = curPPhase(), wk = progWeek();
+  var firstWeek = ph === 1 && wk <= 1;   // week 1 (and before start): only 2 sets
+  var days = [];
+  for (var k = 0; k < PROGRAM.length; k++) {
+    var P = PROGRAM[k], exs = [];
+    for (var i = 0; i < P.ex.length; i++) {
+      var b = P.ex[i], pr = b.p[ph - 1];
+      if (!pr) continue;
+      var s = pr[0];
+      if (firstWeek && s > 2 && !NO_TIMER_TYPES[b.t]) s = 2;
+      exs.push({n:b.n, t:b.t, s:s, r:pr[1], m:b.m, note:(typeof b.note === "string" ? b.note : b.note[ph - 1])});
+    }
+    days.push({id:P.id, num:k + 1, lbl:P.lbl, dow:P.dow, name:P.name, color:P.color, bg:P.bg, focus:P.focus,
+               tip:P.tip, noWarmup:P.noWarmup, full:P.full, isRest:false, ex:exs});
+  }
+  return days;
+}
+
+function setPPhase(p) {
+  pPhaseSel = (p === autoPPhase()) ? 0 : p;
+  saveAll();
+  renderHome();
+}
+
+function progTargetsOn() {
+  for (var k in PROG_TARGETS) if (targets[k] !== PROG_TARGETS[k]) return false;
+  return true;
+}
+function applyProgTargets() {
+  for (var k in PROG_TARGETS) targets[k] = PROG_TARGETS[k];
+  applyTargets();
+  saveAll();
+  renderHome();
+}
+
+var FOOT_ROUTINE = [
+  {icon:"&#129462;",title:"Wall calf stretch",detail:"3 × 30 sec har taang. Deewar pe haath, ek paon peeche, eedi zameen pe. Pehle peeche wala ghutna seedha, phir halka mod ke — dono calf muscles khulte hain.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Hands_Against_Wall/0.jpg",q:"wall calf stretch plantar fasciitis"},
+  {icon:"&#129463;",title:"Seated plantar fascia stretch",detail:"10 × 10 sec har paon. Paon doosre ghutne pe rakho, ungliyan haath se peeche kheencho jab tak talwe mein khinchav ho. Subah bistar se uthne se pehle bhi kar sakte ho — pehle qadam ka dard kam hota hai.",img:"",q:"seated plantar fascia stretch"},
+  {icon:"&#129482;",title:"Frozen bottle roll",detail:"2 min har paon. Jami hui paani ki bottle talwe ke neeche eedi se panje tak ghumao. Halka pressure, dard nahi.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Foot-SMR/0.jpg",q:"frozen water bottle roll plantar fasciitis"},
+  {icon:"&#129510;",title:"Towel scrunches",detail:"2 × 15. Baith ke towel zameen pe bichao aur sirf paon ki ungliyon se usay apni taraf samet lo. Talwe ke chhote muscles mazboot hote hain.",img:"",q:"towel scrunches plantar fasciitis"},
+  {icon:"&#129461;",title:"Towel calf stretch",detail:"2 × 30 sec har taang. Zameen pe taang seedhi, towel panje ke gird, dheere apni taraf kheencho.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Stretch/0.jpg",q:"towel calf stretch seated"}
+];
+var FOOT_TIP = "<b style='color:#15897A'>&#129462; Kyun zaroori hai:</b> Plantar fasciitis mein roz kam az kam 10 min stretching sab se asar-daar ilaaj hai. Theek hone mein kuch mahine lag sakte hain — behtar lage tab bhi jaari rakho. " +
+  "Hamesha supportive joote pehno, nange paon training kabhi nahi. Ghutne aur eedi ek physio/doctor ko zaroor dikhao.";
+
+// Plantar-fasciitis-safe versions of warmup/cooldown: bike instead of treadmill
+function warmupItems() {
+  if (mode !== "program") return WARMUP;
+  var w = WARMUP.slice();
+  w[0] = {icon:"&#128690;",title:"Cycle (treadmill nahi)",detail:"5-7 min aasaan cycle. Plantar fasciitis ki wajah se abhi treadmill walk nahi. Itna tez ke saans thori tez ho, lekin baat kar sako.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"stationary bike warm up"};
+  return w;
+}
+function cooldownItems() {
+  if (mode !== "program") return COOLDOWN;
+  var c = COOLDOWN.slice();
+  c[0] = {icon:"&#128690;",title:"Aaram se cycle",detail:"5 min bohot halka cycle. Dil ki dhadkan dheere normal hoti hai — treadmill walk se paon pe kam load.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"cool down stationary bike"};
+  return c;
+}
 
 var DAYS = [
   {id:"d1",num:1,name:"PUSH",color:"#D85A30",bg:"#1E0E07",focus:"Chest / Side Delts / Triceps",total:27,isRest:false,ex:[
@@ -644,6 +848,7 @@ function saveAll() {
     localStorage.setItem("ff_waterunit", waterUnit);
     localStorage.setItem("ff_mode", mode);
     localStorage.setItem("ff_bphase", String(bPhase));
+    localStorage.setItem("ff_pphase", String(pPhaseSel));
     localStorage.setItem("ff_targets", JSON.stringify(targets));
     storageOk = true;
   } catch (e) { storageOk = false; }
@@ -674,7 +879,8 @@ function loadAll() {
     customFoods = JSON.parse(localStorage.getItem("ff_custom") || "[]");
     water = JSON.parse(localStorage.getItem("ff_water") || "{}");
     var wu = localStorage.getItem("ff_waterunit"); if (wu) waterUnit = wu;
-    var md = localStorage.getItem("ff_mode"); if (md === "beginner" || md === "advanced") mode = md;
+    var md = localStorage.getItem("ff_mode"); if (md === "beginner" || md === "advanced" || md === "program") mode = md;
+    var pp = parseInt(localStorage.getItem("ff_pphase")); if (pp >= 0 && pp <= 3) pPhaseSel = pp;
     var bp = parseInt(localStorage.getItem("ff_bphase")); if (bp === 1 || bp === 2) bPhase = bp;
     var tg = JSON.parse(localStorage.getItem("ff_targets") || "null"); if (tg) for (var tk in DEFAULT_TARGETS) if (typeof tg[tk] === "number") targets[tk] = tg[tk];
   } catch (e) {}
@@ -829,24 +1035,53 @@ function setPhase(p) {
 }
 
 function renderModeCard() {
-  var beg = mode === "beginner";
-  var bb = document.getElementById("modeBeg"), ab = document.getElementById("modeAdv");
+  var beg = mode === "beginner", prog = mode === "program", adv = mode === "advanced";
+  var bb = document.getElementById("modeBeg"), ab = document.getElementById("modeAdv"), pb = document.getElementById("modeProg");
   bb.className = "modebtn" + (beg ? " sel" : "");
-  ab.className = "modebtn" + (beg ? "" : " sel");
+  ab.className = "modebtn" + (adv ? " sel" : "");
+  pb.className = "modebtn" + (prog ? " sel" : "");
   bb.style.background = beg ? BEG_COLOR : "";
   bb.style.color = beg ? "#0D0D0D" : "";
-  ab.style.background = beg ? "" : "#D85A30";
+  ab.style.background = adv ? "#D85A30" : "";
+  pb.style.background = prog ? "#E0A020" : "";
+  pb.style.color = prog ? "#0D0D0D" : "";
   document.getElementById("phaseBox").style.display = beg ? "block" : "none";
+  document.getElementById("pPhaseBox").style.display = prog ? "block" : "none";
+  document.getElementById("footCard").style.display = prog ? "block" : "none";
   document.getElementById("phase1").className = "phasebtn" + (bPhase === 1 ? " sel" : "");
   document.getElementById("phase2").className = "phasebtn" + (bPhase === 2 ? " sel" : "");
-  document.getElementById("modeNote").textContent = beg
-    ? "3 din full body (jaise Sat / Mon / Wed). Pehle 4 hafte 2 sets, phir 3 sets. 2-3 mahine baad Advanced PPL pe switch karo."
-    : "5 din PPL + Upper/Lower, ~20 sets per muscle. Yeh advanced volume hai — 2-3 mahine training ke baad hi.";
-  document.getElementById("homeSub").textContent = beg
-    ? "Beginner · 3 din full body · machine & cable"
+  var ph = curPPhase();
+  for (var i = 1; i <= 3; i++) document.getElementById("pphase" + i).className = "pphasebtn" + (ph === i ? " sel" : "");
+  var tb = document.getElementById("progTgBtn");
+  var note = document.getElementById("modeNote");
+  if (prog) {
+    var wk = progWeek(), html;
+    if (wk === 0) html = "<b style='color:#E0A020'>Program Monday 14 Dec se shuru.</b> Tab tak roz Foot care karo aur machines try karo.";
+    else if (wk > 12) html = "<b style='color:#3DBE8B'>&#127942; 12 hafte poore!</b> Retest karo (bike distance, push-ups, plank) aur Claude se Phase 4 banwao.";
+    else html = "<b style='color:#E0A020'>Week " + wk + " / 12</b> &middot; " + PPHASE_NAMES[ph] + (wk === 1 && ph === 1 ? " &middot; is hafte sirf 2 sets" : "");
+    html += pPhaseSel ? " <span style='color:#D85A30'>(manual phase &mdash; auto: " + PPHASE_NAMES[autoPPhase()] + ")</span>" : " <span style='color:#555'>(auto)</span>";
+    html += "<br>Roz kaam se pehle &middot; koi jump/running nahi &middot; dard 0-3/10 theek, 4-5 badlo, 6+ rok do.";
+    if (ph === 3) html += "<br><b style='color:#C0398A'>&#127769; Ramadan:</b> roza ho to iftar se 60 min pehle halka kaam, ya iftar ke 90 min baad strength. Maqsad muscle bachana hai, record nahi.";
+    note.innerHTML = html;
+    var on = progTargetsOn();
+    tb.style.display = "block";
+    tb.disabled = on;
+    tb.style.opacity = on ? "0.6" : "1";
+    tb.innerHTML = on ? "&#10003; Program targets laage hue: 2,400 kcal &middot; 160g protein &middot; 3.5 L &middot; 7,000 steps"
+                      : "&#127919; Program targets lagao: 2,400 kcal &middot; 160g protein &middot; 3.5 L &middot; 7,000 steps";
+  } else {
+    tb.style.display = "none";
+    note.textContent = beg
+      ? "3 din full body (jaise Sat / Mon / Wed). Pehle 4 hafte 2 sets, phir 3 sets. 2-3 mahine baad Advanced PPL pe switch karo."
+      : "5 din PPL + Upper/Lower, ~20 sets per muscle. Yeh advanced volume hai — 2-3 mahine training ke baad hi.";
+  }
+  document.getElementById("homeSub").textContent = prog
+    ? "12-Week Fat Loss · foot & knee safe · roz subah"
+    : beg ? "Beginner · 3 din full body · machine & cable"
     : "Machine & cable only · ~20 sets per muscle";
-  document.getElementById("homeFoot").textContent = beg
-    ? "Fitness Freak · Beginner Full Body"
+  document.getElementById("homeFoot").textContent = prog
+    ? "Fitness Freak · 12-Week Fat Loss"
+    : beg ? "Fitness Freak · Beginner Full Body"
     : "Fitness Freak · Push Pull Legs Upper Lower";
 }
 
@@ -868,6 +1103,7 @@ function goHome() {
   document.getElementById("scrDay").style.display = "none";
   document.getElementById("scrWarmup").style.display = "none";
   document.getElementById("scrCool").style.display = "none";
+  document.getElementById("scrFoot").style.display = "none";
   document.getElementById("scrTargets").style.display = "none";
   document.getElementById("scrPhoto").style.display = "none";
   document.getElementById("scrWhoop").style.display = "none";
@@ -879,7 +1115,7 @@ function goHome() {
 }
 
 var routineFromDay = false;
-function openRoutine(scrId, listId, items, color) {
+function openRoutine(scrId, listId, items, color, tip) {
   routineFromDay = document.getElementById("scrDay").style.display === "block";
   document.getElementById("scrHome").style.display = "none";
   document.getElementById("scrDay").style.display = "none";
@@ -887,9 +1123,9 @@ function openRoutine(scrId, listId, items, color) {
   window.scrollTo(0, 0);
   var list = document.getElementById(listId);
   while (list.firstChild) list.removeChild(list.firstChild);
-  list.appendChild(el("div", "tipcard",
-    "<b style='color:#3DBE8B'>Soreness ke baare mein:</b> Warmup chot se bachata hai aur cooldown body ko relax karta hai. " +
-    "Soreness kam karne ka asal tareeqa hai halka weight aur kam sets (Beginner Mode). Pehle 1-2 hafte thori soreness normal hai aur khud theek ho jati hai."));
+  list.appendChild(el("div", "tipcard", tip ||
+    ("<b style='color:#3DBE8B'>Soreness ke baare mein:</b> Warmup chot se bachata hai aur cooldown body ko relax karta hai. " +
+    "Soreness kam karne ka asal tareeqa hai halka weight aur kam sets (Beginner Mode). Pehle 1-2 hafte thori soreness normal hai aur khud theek ho jati hai.")));
   for (var i = 0; i < items.length; i++) {
     var w = items[i];
     var rc = el("div", "excard");
@@ -911,12 +1147,14 @@ function routineBack() {
   if (routineFromDay && curDay) {
     document.getElementById("scrWarmup").style.display = "none";
     document.getElementById("scrCool").style.display = "none";
+    document.getElementById("scrFoot").style.display = "none";
     document.getElementById("scrDay").style.display = "block";
     renderDay();
   } else goHome();
 }
-function openWarmup() { openRoutine("scrWarmup", "warmupList", WARMUP, "#D85A30"); }
-function openCooldown() { openRoutine("scrCool", "coolList", COOLDOWN, "#2E88D9"); }
+function openWarmup() { openRoutine("scrWarmup", "warmupList", warmupItems(), "#D85A30"); }
+function openCooldown() { openRoutine("scrCool", "coolList", cooldownItems(), "#2E88D9"); }
+function openFoot() { openRoutine("scrFoot", "footList", FOOT_ROUTINE, "#15897A", FOOT_TIP); }
 
 function openDay(id) {
   curDay = id; openEx = null; openVid = null;
@@ -935,7 +1173,8 @@ function toggleSet(dayId, ei, si) {
   var k = dayId + "_" + ei + "_" + si;
   done[k] = !done[k];
   saveAll();
-  if (done[k]) startTimer();
+  var dd = getDay(dayId), exT = dd && dd.ex[ei] ? dd.ex[ei].t : "";
+  if (done[k] && !NO_TIMER_TYPES[exT]) startTimer();
   openVid = null;  // close any playing video while lifting
   renderDay();
 }
@@ -1511,14 +1750,17 @@ function renderHome() {
     var p = getProgress(d);
     var complete = p && p.got === p.tot && p.tot > 0;
 
-    var card = el("div", "dcard" + (d.isRest && d.num === 7 ? " full" : ""));
+    var isToday = mode === "program" && d.dow === new Date().getDay();
+    var card = el("div", "dcard" + (d.full || (d.isRest && d.num === 7) ? " full" : ""));
     if (complete) { card.style.background = "rgba(255,255,255,.04)"; card.style.borderColor = d.color + "55"; }
+    if (isToday) { card.style.borderColor = d.color; card.style.boxShadow = "0 0 0 1px " + d.color + " inset"; }
 
     var bar = el("div", "dbar");
     bar.style.background = d.color;
     card.appendChild(bar);
 
-    card.appendChild(el("div", "dnum", d.lbl || ("DAY " + d.num)));
+    var lblEl = el("div", "dnum", (d.lbl || ("DAY " + d.num)) + (isToday ? " &middot; <b style='color:" + d.color + "'>AAJ</b>" : ""));
+    card.appendChild(lblEl);
 
     var nm = el("div", "dname", d.name);
     nm.style.color = complete ? d.color : "#F2F2F2";
@@ -1552,6 +1794,7 @@ function renderHome() {
 
   document.getElementById("warmupCard").onclick = openWarmup;
   document.getElementById("coolCard").onclick = openCooldown;
+  document.getElementById("footCard").onclick = openFoot;
   document.getElementById("targetsCard").onclick = openTargets;
   document.getElementById("whoopCard").onclick = openWhoop;
   document.getElementById("dietCard").onclick = openDiet;
@@ -1603,10 +1846,22 @@ function renderDay() {
       "15 reps aaram se ho jayein to agli dafa thora barhao. Muscle mein jalan normal hai — <b>joint mein dard</b> ho to wahi exercise rok do. " +
       "Pehli dafa koi machine use kar rahe ho to <b>&#9654; Video</b> zaroor dekho."));
   }
-  var wb = el("button", "vidbtn", "&#128293; Pehle warmup (~10 min)");
-  wb.style.cssText = "border-color:#D85A3055;background:#1E0E07;color:#F08A5D";
-  wb.onclick = openWarmup;
-  list.appendChild(wb);
+  if (mode === "program") {
+    list.appendChild(el("div", "tipcard",
+      "<b style='color:#E0A020'>&#127919; Trainer rules:</b> Weight aisa lo ke aakhri 2 reps mushkil hon lekin form saaf rahe. Saare sets poore reps ke saath ho jayein to agli dafa ek step weight barhao. " +
+      "Dard 0-3/10 theek, 4-5 exercise badlo, <b>6+ rok do</b>. Subah pehle qadam pe eedi zyada dukhe to us din paon pe kam load. WHOOP recovery red ho to Friday wala Recovery workout karo."));
+    if (d.tip) list.appendChild(el("div", "tipcard", d.tip));
+    var fb = el("button", "vidbtn", "&#129462; Foot care (~10 min)");
+    fb.style.cssText = "border-color:#15897A55;background:#051512;color:#3FC7B4";
+    fb.onclick = openFoot;
+    if (!d.noWarmup) list.appendChild(fb);
+  }
+  if (!d.noWarmup) {
+    var wb = el("button", "vidbtn", "&#128293; Pehle warmup (~10 min)");
+    wb.style.cssText = "border-color:#D85A3055;background:#1E0E07;color:#F08A5D";
+    wb.onclick = openWarmup;
+    list.appendChild(wb);
+  }
 
   for (var i = 0; i < d.ex.length; i++) {
     var ex = d.ex[i];
@@ -1632,7 +1887,8 @@ function renderDay() {
     info.appendChild(nm2);
 
     var badges = el("div", "exbadges");
-    var typeSpan = el("span", ex.t === "Cable" ? "bcable" : "bmachine", ex.t === "Cable" ? "🔗 Cable" : "⚙️ Machine");
+    var bt = BADGES[ex.t] || BADGES.Machine;
+    var typeSpan = el("span", bt[0], bt[1]);
     badges.appendChild(typeSpan);
     var repsSpan = el("span", "exreps", ex.s + " x " + ex.r);
     badges.appendChild(repsSpan);
@@ -1707,7 +1963,9 @@ function renderDay() {
       var inp = document.createElement("input");
       inp.className = "wtinput";
       inp.type = "text";
-      inp.placeholder = "Weight used e.g. 60 kg";
+      inp.placeholder = ex.t === "Cardio" ? "Distance / level e.g. 7.2 km, level 6"
+        : (ex.t === "Bodyweight" || ex.t === "Foot care" || ex.t === "Stretch") ? "Notes e.g. 10 reps, dard 2/10"
+        : "Weight used e.g. 60 kg";
       inp.value = weights[d.id + "_" + i] || "";
       (function(di, ei) {
         inp.oninput = function() { saveWeight(di, ei, this.value); };
@@ -1737,7 +1995,7 @@ function renderDay() {
     list.appendChild(card);
   }
 
-  var cb = el("button", "vidbtn", "&#129482; Workout khatam? Ab cooldown karo");
+  var cb = el("button", "vidbtn", d.noWarmup ? "&#129482; Football ke baad: cooldown stretches" : "&#129482; Workout khatam? Ab cooldown karo");
   cb.style.cssText = "margin-top:6px;border-color:#2E88D955;background:#07111E;color:#5AABF0";
   cb.onclick = openCooldown;
   list.appendChild(cb);
@@ -1778,7 +2036,7 @@ function hashStr(s) {
 function storeByName(n) { return n === "whoop" ? whoop : n === "diet" ? diet : n === "foodLog" ? foodLog : water; }
 
 function buildDocs() {
-  var docs = {settings:{done:done, weights:weights, customFoods:customFoods, waterUnit:waterUnit, restSec:restSec, mode:mode, bPhase:bPhase, targets:targets}};
+  var docs = {settings:{done:done, weights:weights, customFoods:customFoods, waterUnit:waterUnit, restSec:restSec, mode:mode, bPhase:bPhase, pPhase:pPhaseSel, targets:targets}};
   for (var i = 0; i < DATE_STORES.length; i++) {
     var name = DATE_STORES[i], st = storeByName(name);
     for (var k in st) {
@@ -1804,6 +2062,7 @@ function applyDocs(docs) {
   if (s.restSec) restSec = s.restSec;
   if (s.mode) mode = s.mode;
   if (s.bPhase) bPhase = s.bPhase;
+  if (typeof s.pPhase === "number") pPhaseSel = s.pPhase;
   if (s.targets) { for (var tk in DEFAULT_TARGETS) if (typeof s.targets[tk] === "number") targets[tk] = s.targets[tk]; applyTargets(); }
   var stores = {whoop:{}, diet:{}, foodLog:{}, water:{}};
   for (var id in docs) {
@@ -2278,6 +2537,8 @@ window.addPhotoItems = addPhotoItems;
 window.closePhoto = closePhoto;
 window.resetTargets = resetTargets;
 window.setPhase = setPhase;
+window.setPPhase = setPPhase;
+window.applyProgTargets = applyProgTargets;
 window.skipTimer = skipTimer;
 window.resetWeek = resetWeek;
 window.closeFoodPicker = closeFoodPicker;
