@@ -615,7 +615,7 @@ var PROGRAM = [
     {n:"Rowing Machine",t:"Cardio",m:"Heart, back, legs",p:[[1,"10 min"],[1,"10 min"],[1,"8 min"]],note:"Pehle taangon se push, phir kamar thori peeche, phir baazu. Wapas ulta order. Eedi dukhe to paon ka poora panja platform pe rakho, warna bike pe kar lo."}
   ]},
   {id:"p4",dow:4,lbl:"THU",name:"FOOTBALL",color:"#15897A",bg:"#051512",focus:"Subah: foot care + mobility · Shaam: football ⚽",noWarmup:true,
-   tip:"<b style='color:#15897A'>&#9917; Football day:</b> Subah sirf yeh halka routine — taangein shaam ke liye fresh rakho. Achhe joote ya insoles pehno, khel se pehle 10 min warmup, aur ghar aa ke frozen bottle roll. Agli subah eedi ka dard 4/10 se zyada ho to agle hafte kam minutes khelo ya goalkeeper bano.",ex:[
+   tip:"<b style='color:#15897A'>&#9917; Football day:</b> Subah sirf yeh halka routine — taangein shaam ke liye fresh rakho. Custom insoles football boots mein bhi fit hon to daalo (podiatrist se poocho), khel se pehle 10 min warmup, aur ghar aa ke frozen bottle roll. Agli subah eedi ka dard 4/10 se zyada ho to agle hafte kam minutes khelo ya goalkeeper bano.",ex:[
     {n:"Wall Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Deewar pe haath, ek paon peeche, eedi zameen pe. Pehle peeche wala ghutna seedha (30 sec), phir halka mod ke (30 sec)."},
     {n:"Seated Plantar Fascia Stretch",t:"Foot care",m:"Plantar fascia",p:[[1,"10 × 10 sec"],[1,"10 × 10 sec"],[1,"10 × 10 sec"]],note:"Baith ke ek paon doosre ghutne pe rakho. Paon ki ungliyan haath se peeche apni taraf kheencho jab tak talwe mein khinchav ho. 10 sec hold."},
     {n:"Frozen Bottle Roll",t:"Foot care",m:"Plantar fascia",p:[[1,"2 min/foot"],[1,"2 min/foot"],[1,"2 min/foot"]],note:"Paani ki bottle freezer mein rakho. Baith ke talwe ke neeche eedi se panje tak aage peeche ghumao. Halka pressure."},
@@ -624,7 +624,7 @@ var PROGRAM = [
     {n:"Child's Pose",t:"Stretch",m:"Back, hips",p:[[1,"60 sec"],[1,"60 sec"],[1,"60 sec"]],note:"Ghutno ke bal baith ke eediyon pe, haath aage phaila ke seena zameen ki taraf. Lambi saans lo."}
   ]},
   {id:"p5",dow:5,lbl:"FRI",name:"RECOVERY",color:"#7060D0",bg:"#100D20",focus:"Aasaan bike + stretching",ex:[
-    {n:"Stationary Bike — Easy",t:"Cardio",m:"Recovery, fat burn",p:[[1,"30 min"],[1,"30 min"],[1,"20 min"]],note:"Bilkul aasaan — football ke baad taangon ko khulne do. Podcast ya show lagao. WHOOP recovery red ho to har din yahi workout karo."},
+    {n:"Stationary Bike — Easy",t:"Cardio",m:"Recovery, fat burn",p:[[1,"30 min"],[1,"30 min"],[1,"20 min"]],note:"Bilkul aasaan — football ke baad taangon ko khulne do. Podcast ya show lagao. Thake hue ya dard wale din kisi bhi din yahi workout kar lo."},
     {n:"Hamstring Stretch (Bench)",t:"Stretch",m:"Hamstrings",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Bench pe baitho, ek taang seedhi aage, kamar seedhi rakh ke aage jhuko."},
     {n:"Quad Stretch",t:"Stretch",m:"Quads",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Machine pakad ke khade ho, paon peeche se pakad ke hips ki taraf lao. Ghutne mein dard ho to rehne do."},
     {n:"Towel Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Zameen pe taang seedhi, towel paon ke panje ke gird, dheere apni taraf kheencho."},
@@ -706,7 +706,7 @@ var FOOT_ROUTINE = [
   {icon:"&#129461;",title:"Towel calf stretch",detail:"2 × 30 sec har taang. Zameen pe taang seedhi, towel panje ke gird, dheere apni taraf kheencho.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Stretch/0.jpg",q:"towel calf stretch seated"}
 ];
 var FOOT_TIP = "<b style='color:#15897A'>&#129462; Kyun zaroori hai:</b> Plantar fasciitis mein roz kam az kam 10 min stretching sab se asar-daar ilaaj hai. Theek hone mein kuch mahine lag sakte hain — behtar lage tab bhi jaari rakho. " +
-  "Hamesha supportive joote pehno, nange paon training kabhi nahi. Ghutne aur eedi ek physio/doctor ko zaroor dikhao.";
+  "Gym mein hamesha apne ASICS + custom insoles pehno, ghar mein bhi nange paon mat chalo. Physio ki di hui exercises bhi isi routine ke saath karo.";
 
 // Plantar-fasciitis-safe versions of warmup/cooldown: bike instead of treadmill
 function warmupItems() {
@@ -1048,6 +1048,7 @@ function renderModeCard() {
   document.getElementById("phaseBox").style.display = beg ? "block" : "none";
   document.getElementById("pPhaseBox").style.display = prog ? "block" : "none";
   document.getElementById("footCard").style.display = prog ? "block" : "none";
+  document.getElementById("whoopCard").style.display = prog ? "none" : "block";
   document.getElementById("phase1").className = "phasebtn" + (bPhase === 1 ? " sel" : "");
   document.getElementById("phase2").className = "phasebtn" + (bPhase === 2 ? " sel" : "");
   var ph = curPPhase();
@@ -1849,7 +1850,7 @@ function renderDay() {
   if (mode === "program") {
     list.appendChild(el("div", "tipcard",
       "<b style='color:#E0A020'>&#127919; Trainer rules:</b> Weight aisa lo ke aakhri 2 reps mushkil hon lekin form saaf rahe. Saare sets poore reps ke saath ho jayein to agli dafa ek step weight barhao. " +
-      "Dard 0-3/10 theek, 4-5 exercise badlo, <b>6+ rok do</b>. Subah pehle qadam pe eedi zyada dukhe to us din paon pe kam load. WHOOP recovery red ho to Friday wala Recovery workout karo."));
+      "Dard 0-3/10 theek, 4-5 exercise badlo, <b>6+ rok do</b>. Subah pehle qadam pe eedi zyada dukhe to us din paon pe kam load. Neend kharab ho, body bohot thaki ho ya dard barha ho to aaj Friday wala Recovery workout karo. Physio ne koi exercise mana ki ho to woh skip karo."));
     if (d.tip) list.appendChild(el("div", "tipcard", d.tip));
     var fb = el("button", "vidbtn", "&#129462; Foot care (~10 min)");
     fb.style.cssText = "border-color:#15897A55;background:#051512;color:#3FC7B4";
