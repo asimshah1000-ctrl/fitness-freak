@@ -176,7 +176,7 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
         <span style="font-size:26px">&#128293;</span>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:700;margin-bottom:2px">Warmup &middot; ~10 min</div>
-          <div style="font-size:12px;color:#888">Treadmill/cycle + joints &middot; har workout se pehle</div>
+          <div style="font-size:12px;color:#888">Cycle + joints &middot; har workout se pehle</div>
         </div>
         <span style="font-size:18px;color:#444">&#9656;</span>
       </div>
@@ -186,7 +186,7 @@ body{background:#0D0D0D;color:#F2F2F2;font-family:-apple-system,sans-serif;paddi
         <span style="font-size:26px">&#129482;</span>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:700;margin-bottom:2px">Cooldown &middot; ~10 min</div>
-          <div style="font-size:12px;color:#888">Walk + stretching &middot; workout ke baad</div>
+          <div style="font-size:12px;color:#888">Cycle + stretching &middot; workout ke baad</div>
         </div>
         <span style="font-size:18px;color:#444">&#9656;</span>
       </div>
@@ -565,7 +565,7 @@ function buildBeginnerDays() {
     }
     days.push({id:"b" + (k + 1),num:k + 1,lbl:labels[k],name:"FULL BODY",color:BEG_COLOR,bg:BEG_BG,focus:"7 machines · " + sets + " sets · 12-15 reps",isRest:false,ex:exs});
   }
-  days.push({id:"brest",num:0,lbl:"DAY 2 · 4 · 6 · 7",name:"REST",color:"#7A7977",bg:"#141413",focus:"Beech mein 1 din chhoro · 30-40 min walk",isRest:true,ex:[]});
+  days.push({id:"brest",num:0,lbl:"DAY 2 · 4 · 6 · 7",name:"REST",color:"#7A7977",bg:"#141413",focus:"Beech mein 1 din chhoro · 30 min aasaan cycle",isRest:true,ex:[]});
   return days;
 }
 function activeDays() { return mode === "program" ? buildProgramDays() : mode === "beginner" ? buildBeginnerDays() : DAYS; }
@@ -708,17 +708,15 @@ var FOOT_ROUTINE = [
 var FOOT_TIP = "<b style='color:#15897A'>&#129462; Kyun zaroori hai:</b> Plantar fasciitis mein roz kam az kam 10 min stretching sab se asar-daar ilaaj hai. Theek hone mein kuch mahine lag sakte hain — behtar lage tab bhi jaari rakho. " +
   "Gym mein hamesha apne ASICS + custom insoles pehno, ghar mein bhi nange paon mat chalo. Physio ki di hui exercises bhi isi routine ke saath karo.";
 
-// Plantar-fasciitis-safe versions of warmup/cooldown: bike instead of treadmill
+// Physio: no treadmill at all — warmup/cooldown use the bike in every mode
 function warmupItems() {
-  if (mode !== "program") return WARMUP;
   var w = WARMUP.slice();
-  w[0] = {icon:"&#128690;",title:"Cycle (treadmill nahi)",detail:"5-7 min aasaan cycle. Plantar fasciitis ki wajah se abhi treadmill walk nahi. Itna tez ke saans thori tez ho, lekin baat kar sako.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"stationary bike warm up"};
+  w[0] = {icon:"&#128690;",title:"Cycle (treadmill nahi)",detail:"5-7 min aasaan cycle. Physio ki hidayat: treadmill bilkul nahi. Itna tez ke saans thori tez ho, lekin baat kar sako.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"stationary bike warm up"};
   return w;
 }
 function cooldownItems() {
-  if (mode !== "program") return COOLDOWN;
   var c = COOLDOWN.slice();
-  c[0] = {icon:"&#128690;",title:"Aaram se cycle",detail:"5 min bohot halka cycle. Dil ki dhadkan dheere normal hoti hai — treadmill walk se paon pe kam load.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"cool down stationary bike"};
+  c[0] = {icon:"&#128690;",title:"Aaram se cycle",detail:"5 min bohot halka cycle. Dil ki dhadkan dheere normal hoti hai. Physio ki hidayat: treadmill nahi.",img:"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",q:"cool down stationary bike"};
   return c;
 }
 
