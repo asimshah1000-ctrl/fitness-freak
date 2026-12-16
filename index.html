@@ -571,7 +571,7 @@ function buildBeginnerDays() {
 function activeDays() { return mode === "program" ? buildProgramDays() : mode === "beginner" ? buildBeginnerDays() : DAYS; }
 
 // ===================== 12-WEEK FAT LOSS PROGRAM =====================
-// Built for: plantar fasciitis + knee pain, no impact, daily before work, football on Thursday, no pool.
+// Built for: plantar fasciitis + knee pain, no impact, daily before work, no pool, no treadmill, no football (physio, until plantar fasciitis heals).
 // Phase 1 = Week 1-4 Foundation, 2 = Week 5-8 Build, 3 = Week 9-12 Ramadan mode (Ramadan expected from 8 Feb 2027).
 // Each exercise: p = [phase1, phase2, phase3] as [sets, reps] (null = not in that phase). note may be a string or [p1,p2,p3].
 var PROG_START = new Date(2026, 11, 14);              // Monday 14 Dec 2026
@@ -614,17 +614,18 @@ var PROGRAM = [
     {n:"Cable Rope Pushdown",t:"Cable",m:"Triceps",p:[[2,"15"],[3,"12"],[2,"12"]],note:"Kohniyan side mein fix. Neeche rope ke dono sire bahar kholo."},
     {n:"Rowing Machine",t:"Cardio",m:"Heart, back, legs",p:[[1,"10 min"],[1,"10 min"],[1,"8 min"]],note:"Pehle taangon se push, phir kamar thori peeche, phir baazu. Wapas ulta order. Eedi dukhe to paon ka poora panja platform pe rakho, warna bike pe kar lo."}
   ]},
-  {id:"p4",dow:4,lbl:"THU",name:"FOOTBALL",color:"#15897A",bg:"#051512",focus:"Subah: foot care + mobility · Shaam: football ⚽",noWarmup:true,
-   tip:"<b style='color:#15897A'>&#9917; Football day:</b> Subah sirf yeh halka routine — taangein shaam ke liye fresh rakho. Custom insoles football boots mein bhi fit hon to daalo (podiatrist se poocho), khel se pehle 10 min warmup, aur ghar aa ke frozen bottle roll. Agli subah eedi ka dard 4/10 se zyada ho to agle hafte kam minutes khelo ya goalkeeper bano.",ex:[
-    {n:"Wall Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Deewar pe haath, ek paon peeche, eedi zameen pe. Pehle peeche wala ghutna seedha (30 sec), phir halka mod ke (30 sec)."},
-    {n:"Seated Plantar Fascia Stretch",t:"Foot care",m:"Plantar fascia",p:[[1,"10 × 10 sec"],[1,"10 × 10 sec"],[1,"10 × 10 sec"]],note:"Baith ke ek paon doosre ghutne pe rakho. Paon ki ungliyan haath se peeche apni taraf kheencho jab tak talwe mein khinchav ho. 10 sec hold."},
-    {n:"Frozen Bottle Roll",t:"Foot care",m:"Plantar fascia",p:[[1,"2 min/foot"],[1,"2 min/foot"],[1,"2 min/foot"]],note:"Paani ki bottle freezer mein rakho. Baith ke talwe ke neeche eedi se panje tak aage peeche ghumao. Halka pressure."},
-    {n:"Cat-Cow Stretch",t:"Stretch",m:"Spine, lower back",p:[[1,"10"],[1,"10"],[1,"10"]],note:"Haath ghutne zameen pe. Saans andar: pet neeche, sar upar. Saans bahar: kamar upar gol. Dheere dheere."},
-    {n:"Kneeling Hip Flexor Stretch",t:"Stretch",m:"Hip flexors",p:[[2,"30 sec/side"],[2,"30 sec/side"],[2,"30 sec/side"]],note:"Ek ghutna zameen pe (neeche towel), doosra paon aage. Hips halke aage dhakelo, kamar seedhi."},
-    {n:"Child's Pose",t:"Stretch",m:"Back, hips",p:[[1,"60 sec"],[1,"60 sec"],[1,"60 sec"]],note:"Ghutno ke bal baith ke eediyon pe, haath aage phaila ke seena zameen ki taraf. Lambi saans lo."}
+  {id:"p4",dow:4,lbl:"THU",name:"CORE + BIKE",color:"#15897A",bg:"#051512",focus:"Lambi aasaan ride + core · football ki jagah",
+   tip:"<b style='color:#15897A'>&#9917; Football abhi band:</b> Physio ki hidayat — plantar fasciitis theek hone tak football nahi. Thursday ab bike + core ka din hai. Physio jab ijazat de, football wapas aa jayega.",ex:[
+    {n:"Stationary Bike — Zone 2",t:"Cardio",m:"Heart, fat burn",p:[[1,"30 min"],[1,"35 min"],[1,"20 min"]],note:"Aasaan, barabar raftaar: itni saans ke chhote jumle bol sako. Show ya podcast lagao. Distance neeche likho aur dekho har hafte usi time mein kitna aage jaate ho."},
+    {n:"Pallof Press",t:"Cable",m:"Core",p:[[3,"10/side"],[3,"12/side"],[2,"10/side"]],note:"Cable seene ki height pe, side mein khade ho. Handle seene se seedha aage push karo, body ghoomne mat do. Aage 2 sec hold."},
+    {n:"Cable Woodchop",t:"Cable",m:"Obliques, core",p:[[3,"10/side"],[3,"12/side"],[2,"10/side"]],note:"Cable upar se, dono haath handle pe. Ek kandhe se doosre ghutne ki taraf diagonal kheencho, dheere wapas. Paon zameen pe jame rahein."},
+    {n:"Dead Bug",t:"Bodyweight",m:"Core",p:[[3,"8/side"],[3,"10/side"],[2,"8/side"]],note:"Kamar zameen se chipki rahe. Ulta haath aur taang dheere seedhi karo, wapas lao, side badlo."},
+    {n:"Side Plank (Knees)",t:"Bodyweight",m:"Obliques, core",p:[[2,"20 sec/side"],[3,"30 sec/side"],[2,"20 sec/side"]],note:"Kohni kandhe ke neeche, ghutne mude hue. Hips upar — sir se ghutnon tak seedhi line."},
+    {n:"Cat-Cow Stretch",t:"Stretch",m:"Spine, lower back",p:[[1,"10"],[1,"10"],[1,"10"]],note:"Haath ghutne zameen pe. Saans andar: pet neeche, sar upar. Saans bahar: kamar upar gol."},
+    {n:"Kneeling Hip Flexor Stretch",t:"Stretch",m:"Hip flexors",p:[[2,"30 sec/side"],[2,"30 sec/side"],[2,"30 sec/side"]],note:"Ek ghutna zameen pe (neeche towel), doosra paon aage. Hips halke aage dhakelo, kamar seedhi."}
   ]},
   {id:"p5",dow:5,lbl:"FRI",name:"RECOVERY",color:"#7060D0",bg:"#100D20",focus:"Aasaan bike + stretching",ex:[
-    {n:"Stationary Bike — Easy",t:"Cardio",m:"Recovery, fat burn",p:[[1,"30 min"],[1,"30 min"],[1,"20 min"]],note:"Bilkul aasaan — football ke baad taangon ko khulne do. Podcast ya show lagao. Thake hue ya dard wale din kisi bhi din yahi workout kar lo."},
+    {n:"Stationary Bike — Easy",t:"Cardio",m:"Recovery, fat burn",p:[[1,"30 min"],[1,"30 min"],[1,"20 min"]],note:"Bilkul aasaan — hafte bhar ke baad taangon ko khulne do. Podcast ya show lagao. Thake hue ya dard wale din kisi bhi din yahi workout kar lo."},
     {n:"Hamstring Stretch (Bench)",t:"Stretch",m:"Hamstrings",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Bench pe baitho, ek taang seedhi aage, kamar seedhi rakh ke aage jhuko."},
     {n:"Quad Stretch",t:"Stretch",m:"Quads",p:[[2,"30 sec/leg"],[2,"30 sec/leg"],[2,"30 sec/leg"]],note:"Machine pakad ke khade ho, paon peeche se pakad ke hips ki taraf lao. Ghutne mein dard ho to rehne do."},
     {n:"Towel Calf Stretch",t:"Foot care",m:"Calves, plantar fascia",p:[[3,"30 sec/leg"],[3,"30 sec/leg"],[3,"30 sec/leg"]],note:"Zameen pe taang seedhi, towel paon ke panje ke gird, dheere apni taraf kheencho."},
@@ -1994,7 +1995,7 @@ function renderDay() {
     list.appendChild(card);
   }
 
-  var cb = el("button", "vidbtn", d.noWarmup ? "&#129482; Football ke baad: cooldown stretches" : "&#129482; Workout khatam? Ab cooldown karo");
+  var cb = el("button", "vidbtn", "&#129482; Workout khatam? Ab cooldown karo");
   cb.style.cssText = "margin-top:6px;border-color:#2E88D955;background:#07111E;color:#5AABF0";
   cb.onclick = openCooldown;
   list.appendChild(cb);
